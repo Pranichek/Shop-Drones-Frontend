@@ -1,0 +1,31 @@
+* {
+	box-sizing: border-box;
+}
+
+/* 1rem = 16px */
+body {
+	margin: 0;
+	font-family: "GT Walsheim Pro", Arial, sans-serif;
+	font-size: 1rem;
+	color: #0c122a;
+	background: #ffffff;
+}
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.1vw;
+	padding: 1.1vh 2.8vw;
+}
+
+.logo {
+	font-size: 1.25rem;
+	font-weight: 500;
+	color: #0c122a;
+	text-decoration: none;
+}
+
+.page-conteiner {
+	width: 100%;
+}
