@@ -5,7 +5,7 @@ export function MainLayout() {
 	return (
 		<>
 			<Header />
-			<main className="page-conteiner">
+			<main className="page-container">
 				<Outlet />
 			</main>
 		</>
