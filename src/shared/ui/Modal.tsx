@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import ReactModal from "react-modal";
-import styles from "./Modal.module.css";
 
 interface ModalProps {
 	isOpen: boolean;
@@ -17,14 +16,12 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 			shouldCloseOnEsc
 			shouldCloseOnOverlayClick
 			contentLabel={title}
-			className={styles.modal}
-			overlayClassName={styles.overlay}
 		>
-			<div className={styles.header}>
-				<h2 className={styles.title}>{title}</h2>
+			<div className="modal-header">
+				<h2 className="modal-title">{title}</h2>
 				<button
 					type="button"
-					className={styles.closeButton}
+					className="modal-close"
 					onClick={onClose}
 					aria-label="Закрити"
 				>
@@ -45,7 +42,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 					</svg>
 				</button>
 			</div>
-			<div className={styles.content}>{children}</div>
+			<div className="modal-body">{children}</div>
 		</ReactModal>
 	);
 }
