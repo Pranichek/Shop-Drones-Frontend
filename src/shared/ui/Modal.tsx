@@ -5,10 +5,17 @@ interface ModalProps {
 	isOpen: boolean;
 	onClose: () => void;
 	title: string;
+	header?: ReactNode;
 	children: ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, children }: ModalProps) {
+export function Modal({
+	isOpen,
+	onClose,
+	title,
+	header,
+	children,
+}: ModalProps) {
 	return (
 		<ReactModal
 			isOpen={isOpen}
@@ -16,9 +23,11 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 			shouldCloseOnEsc
 			shouldCloseOnOverlayClick
 			contentLabel={title}
+			className="modal-content"
+			overlayClassName="modal-overlay"
 		>
 			<div className="modal-header">
-				<h2 className="modal-title">{title}</h2>
+				{header ?? <h2 className="modal-title">{title}</h2>}
 				<button
 					type="button"
 					className="modal-close"

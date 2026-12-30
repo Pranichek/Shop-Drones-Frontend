@@ -1,17 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../../entities/user/useAuth";
+import { AuthModal, type AuthTab } from "../../features/auth/AuthModal";
 import { useLogoutMutation } from "../../features/auth/authApi";
-import { LoginForm } from "../../features/auth/LoginForm";
-import { RegisterForm } from "../../features/auth/RegisterForm";
 import { Button } from "../../shared/ui/Button";
-import { Modal } from "../../shared/ui/Modal";
 
 export function Header() {
 	const { user } = useAuth();
 	const [logout] = useLogoutMutation();
-	const [isLoginOpen, setIsLoginOpen] = useState(false);
-	const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+	const [authTab, setAuthTab] = useState<AuthTab | null>(null);
 
 	return (
 		<header className="site-header">
@@ -23,30 +20,28 @@ export function Header() {
 					<p className="me">
 						Ви увійшли як <b>{user.firstName ?? user.email}</b>
 					</p>
-					<Button variant="outline" onClick={() => logout()}>
+					<Button
+						variant="outline"
+						onClick={() => {
+							setAuthTab(null);
+							logout();
+						}}
+					>
 						Вийти
 					</Button>
 				</div>
 			) : (
 				<div className="header-actions">
-					<Button variant="outline" onClick={() => setIsRegisterOpen(true)}>
+					<Button variant="outline" onClick={() => setAuthTab("register")}>
 						Реєстрація
 					</Button>
-					<Button onClick={() => setIsLoginOpen(true)}>Увійти</Button>
-					<Modal
-						isOpen={isLoginOpen}
-						onClose={() => setIsLoginOpen(false)}
-						title="Вхід"
-					>
-						<LoginForm />
-					</Modal>
-					<Modal
-						isOpen={isRegisterOpen}
-						onClose={() => setIsRegisterOpen(false)}
-						title="Реєстрація"
-					>
-						<RegisterForm />
-					</Modal>
+					<Button onClick={() => setAuthTab("login")}>Увійти</Button>
+					<AuthModal
+						isOpen={authTab !== null}
+						activeTab={authTab ?? "login"}
+						onTabChange={setAuthTab}
+						onClose={() => setAuthTab(null)}
+					/>
 				</div>
 			)}
 		</header>

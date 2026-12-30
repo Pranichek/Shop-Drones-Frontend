@@ -33,3 +33,69 @@ body {
 	display: flex;
 	gap: 0.8vw;
 }
+
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1vw;
+	background: rgba(12, 18, 42, 0.5);
+}
+
+.modal-content {
+	width: 100%;
+	max-width: 27.5vw;
+	max-height: calc(100vh - 2vw);
+	overflow-y: auto;
+	padding: 1.5vw;
+	border-radius: 0.75vw;
+	background: #ffffff;
+	outline: none;
+}
+
+.modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1vw;
+	padding-bottom: 1vw;
+	border-bottom: 0.0625vw solid #cdd5dd;
+}
+
+.auth-tabs {
+	display: flex;
+	gap: 1vw;
+}
+
+.auth-tab {
+	background-color: red;
+	padding: 0 0 0.5vh;
+	border: none;
+	border-bottom: 0.125vw solid transparent;
+	background: transparent;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 500;
+	color: #9ea0aa;
+	cursor: pointer;
+	transition:
+		color 0.15s ease,
+		border-color 0.15s ease;
+}
+
+.auth-tab:hover {
+	color: #0c122a;
+}
+
+.auth-tab:focus-visible {
+	outline: 0.125vw solid #0c122a;
+	outline-offset: 0.125vw;
+}
+
+.auth-tab-active {
+	color: #0c122a;
+	border-bottom-color: #0c122a;
+}
